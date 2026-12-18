@@ -23,7 +23,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      padding: 18px 24px;
+      padding: 16px 22px;
       background-color: #0d1b2a;
       background-image: url("winter.jpg");
       background-size: cover;
@@ -52,17 +52,17 @@
     }
     .birthday-bar {
       display: none;
-      height: 60px;
+      height: 56px;
       background-color: rgba(18, 24, 34, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 18px;
       padding: 0 24px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-direction: row;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 600;
       letter-spacing: 0.4px;
       white-space: nowrap;
@@ -80,141 +80,119 @@
       display: inline-block;
       vertical-align: middle;
     }
-    .birthday-cake-left {
-      margin-right: 12px;
-    }
-    .birthday-cake-right {
-      margin-left: 12px;
-    }
-    .birthday-text {
-      display: inline-block;
-      vertical-align: middle;
-    }
+    .birthday-cake-left { margin-right: 12px; }
+    .birthday-cake-right { margin-left: 12px; }
+    .birthday-text { display: inline-block; vertical-align: middle; }
     .top-grid {
       display: flex;
       flex-direction: row;
       flex: 1;
       min-height: 0;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .card {
       flex: 1;
       background-color: rgba(18, 24, 34, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 56px;
-      padding: 26px 32px;
+      border-radius: 48px;
+      padding: 18px 24px;
       color: #ffffff;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: space-between;
       text-align: center;
-      margin-right: 22px;
+      margin-right: 20px;
       overflow: hidden;
     }
-    .card:last-child {
-      margin-right: 0;
-    }
+    .card:last-child { margin-right: 0; }
     .card-clock {
       justify-content: center;
-      padding-top: 24px;
-      padding-bottom: 18px;
-      padding-left: 18px;
-      padding-right: 18px;
+      padding: 18px;
     }
     .card-weather {
-      position: relative;
-      padding-top: 14px;
+      justify-content: flex-start;
+      padding-top: 12px;
+      padding-bottom: 14px;
     }
     .data-blocco {
-      font-size: 42px;
-      line-height: 1.06;
+      font-size: 40px;
+      line-height: 1.05;
       font-weight: 500;
       color: #ffffff;
-      margin-top: 0;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .ora-blocco {
-      font-size: 128px;
+      font-size: 122px;
       line-height: 0.95;
       font-weight: 600;
-      letter-spacing: 0px;
       color: #ffffff;
-      margin-bottom: 4px;
       white-space: nowrap;
       overflow: hidden;
     }
     .forecast-top {
-      position: absolute;
-      top: 118px;
-      left: 0;
-      right: 0;
+      width: 100%;
       display: flex;
       flex-direction: row;
       justify-content: center;
-      align-items: flex-start;
-      padding-top: 0;
-      -webkit-transform: none;
-      transform: none;
+      align-items: center;
+      margin-bottom: 4px;
     }
     .forecast-day {
       width: 112px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 0 4px;
+      margin: 0 8px;
     }
     .forecast-label {
-      font-size: 34px;
+      font-size: 30px;
       font-weight: 500;
-      line-height: 1.02;
+      line-height: 1;
       margin-bottom: 2px;
       color: #ffffff;
     }
-    .forecast-icon {
-      margin-top: -2px;
-    }
     .forecast-icon svg {
-      width: 82px;
-      height: 62px;
-      overflow: visible;
+      width: 72px;
+      height: 52px;
+      display: block;
     }
     .meteo-bottom {
-      position: absolute;
-      top: 220px;
-      left: 0;
-      right: 0;
+      width: 100%;
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding-bottom: 6px;
+      justify-content: center;
+      min-height: 0;
     }
     .meteo-hero-icon svg {
-      width: 210px;
-      height: 158px;
+      width: 180px;
+      height: 132px;
       max-width: 100%;
-      overflow: visible;
+      display: block;
     }
     .meteo-temp-row {
       display: flex;
       flex-direction: row;
       align-items: center;
       justify-content: center;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .meteo-temp {
-      font-size: 74px;
+      font-size: 68px;
       font-weight: 600;
       line-height: 1;
       color: #ffffff;
-      margin-right: 18px;
+      margin-right: 16px;
     }
     .trend-box svg {
-      width: 60px;
-      height: 60px;
+      width: 54px;
+      height: 54px;
+      display: block;
     }
     .ticker-bar {
-      height: 66px;
+      height: 62px;
       background-color: rgba(18, 24, 34, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 18px;
@@ -234,39 +212,18 @@
       white-space: nowrap;
       margin-right: 10px;
     }
-    .ticker-item:last-child {
-      margin-right: 0;
-    }
-    .ticker-sym {
-      font-size: 19px;
-      font-weight: 700;
-      margin-right: 5px;
-      color: #ffffff;
-    }
-    .ticker-val {
-      font-size: 18px;
-      font-weight: 600;
-      margin-right: 4px;
-      color: #f1f5f9;
-    }
-    .ticker-chg {
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .chg-up {
-      color: #6ee7b7;
-    }
-    .chg-down {
-      color: #fca5a5;
-    }
-    .chg-flat {
-      color: #cbd5e1;
-    }
+    .ticker-item:last-child { margin-right: 0; }
+    .ticker-sym { font-size: 19px; font-weight: 700; margin-right: 5px; color: #ffffff; }
+    .ticker-val { font-size: 18px; font-weight: 600; margin-right: 4px; color: #f1f5f9; }
+    .ticker-chg { font-size: 15px; font-weight: 700; }
+    .chg-up { color: #6ee7b7; }
+    .chg-down { color: #fca5a5; }
+    .chg-flat { color: #cbd5e1; }
     .stato-piccolo {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.68);
-      margin-top: 6px;
-      min-height: 18px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 8px;
+      min-height: 16px;
     }
   </style>
 </head>
@@ -351,17 +308,11 @@
       try {
         var mese = new Date().getMonth();
         var fileSfondo = "winter.jpg";
-        if (mese >= 2 && mese <= 4) {
-          fileSfondo = "spring.jpg";
-        } else if (mese >= 5 && mese <= 7) {
-          fileSfondo = "summer.jpg";
-        } else if (mese >= 8 && mese <= 10) {
-          fileSfondo = "autumn.jpg";
-        }
+        if (mese >= 2 && mese <= 4) fileSfondo = "spring.jpg";
+        else if (mese >= 5 && mese <= 7) fileSfondo = "summer.jpg";
+        else if (mese >= 8 && mese <= 10) fileSfondo = "autumn.jpg";
         var wrap = document.getElementById("app-wrap");
-        if (wrap) {
-          wrap.style.backgroundImage = 'url("' + fileSfondo + '")';
-        }
+        if (wrap) wrap.style.backgroundImage = 'url("' + fileSfondo + '")';
       } catch (e) {}
     }
 
@@ -374,9 +325,7 @@
         var minStr = (minuti < 10 ? "0" : "") + minuti;
 
         var elOra = document.getElementById("ora");
-        if (elOra) {
-          elOra.textContent = oreStr + ":" + minStr;
-        }
+        if (elOra) elOra.textContent = oreStr + ":" + minStr;
 
         var giorni = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
         var mesi = [
@@ -430,18 +379,11 @@
             if (Number(item.day) === giornoOggi && Number(item.month) === meseOggi) {
               var nome = item.name || "";
               var eta = null;
-              if (item.year !== undefined && item.year !== null && item.year !== "") {
-                eta = annoOggi - Number(item.year);
-              } else if (item.age !== undefined && item.age !== null && item.age !== "") {
-                eta = Number(item.age);
-              }
+              if (item.year !== undefined && item.year !== null && item.year !== "") eta = annoOggi - Number(item.year);
+              else if (item.age !== undefined && item.age !== null && item.age !== "") eta = Number(item.age);
               var etichetta = nome;
-              if (eta !== null && !isNaN(eta) && eta >= 0) {
-                etichetta += " (" + eta + ")";
-              }
-              if (etichetta) {
-                trovati.push(etichetta);
-              }
+              if (eta !== null && !isNaN(eta) && eta >= 0) etichetta += " (" + eta + ")";
+              if (etichetta) trovati.push(etichetta);
             }
           }
         }
@@ -467,27 +409,19 @@
 
     function caricaCompleanni() {
       renderCompleanni(compleanniFallback);
-
-      if (window.location.protocol === "file:") {
-        return;
-      }
-
+      if (window.location.protocol === "file:") return;
       try {
         var sep = URL_COMPLEANNI_JSON.indexOf("?") === -1 ? "?" : "&";
         var url = URL_COMPLEANNI_JSON + sep + "t=" + (new Date().getTime());
         var xhr = new XMLHttpRequest();
         xhr.open("GET", url, true);
         xhr.onreadystatechange = function() {
-          if (xhr.readyState === 4) {
-            if (xhr.status === 200 && xhr.responseText) {
-              try {
-                var parsed = JSON.parse(xhr.responseText);
-                var lista = parsed && parsed.birthdays ? parsed.birthdays : parsed;
-                if (lista && lista.length) {
-                  renderCompleanni(lista);
-                }
-              } catch (e) {}
-            }
+          if (xhr.readyState === 4 && xhr.status === 200 && xhr.responseText) {
+            try {
+              var parsed = JSON.parse(xhr.responseText);
+              var lista = parsed && parsed.birthdays ? parsed.birthdays : parsed;
+              if (lista && lista.length) renderCompleanni(lista);
+            } catch (e) {}
           }
         };
         xhr.send();
@@ -497,87 +431,32 @@
     function iconaMeteoSvg(codice) {
       var c = Number(codice);
       var id = "_" + (++svgCounter);
-
       var defs =
         '<defs>' +
           '<radialGradient id="sun3d' + id + '" cx="35%" cy="28%" r="75%">' +
-            '<stop offset="0%" stop-color="#fff9bd"/>' +
-            '<stop offset="45%" stop-color="#fde047"/>' +
-            '<stop offset="100%" stop-color="#e99b00"/>' +
+            '<stop offset="0%" stop-color="#fff9bd"/><stop offset="45%" stop-color="#fde047"/><stop offset="100%" stop-color="#e99b00"/>' +
           '</radialGradient>' +
           '<linearGradient id="cloud3d' + id + '" x1="0" y1="0" x2="0.8" y2="1">' +
-            '<stop offset="0%" stop-color="#ffffff"/>' +
-            '<stop offset="45%" stop-color="#dce7f3"/>' +
-            '<stop offset="100%" stop-color="#8295ad"/>' +
+            '<stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#dce7f3"/><stop offset="100%" stop-color="#8295ad"/>' +
           '</linearGradient>' +
           '<linearGradient id="rain3d' + id + '" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#a5f3fc"/>' +
-            '<stop offset="100%" stop-color="#0284c7"/>' +
+            '<stop offset="0%" stop-color="#a5f3fc"/><stop offset="100%" stop-color="#0284c7"/>' +
           '</linearGradient>' +
           '<linearGradient id="snow3d' + id + '" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#ffffff"/>' +
-            '<stop offset="100%" stop-color="#7dd3fc"/>' +
+            '<stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#7dd3fc"/>' +
           '</linearGradient>' +
           '<linearGradient id="bolt3d' + id + '" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="#fff7a8"/>' +
-            '<stop offset="100%" stop-color="#f59e0b"/>' +
+            '<stop offset="0%" stop-color="#fff7a8"/><stop offset="100%" stop-color="#f59e0b"/>' +
           '</linearGradient>' +
-          '<filter id="shadow3d' + id + '" x="-30%" y="-30%" width="160%" height="170%">' +
-            '<feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>' +
-            '<feOffset dy="4" result="offset"/>' +
-            '<feComponentTransfer><feFuncA type="linear" slope="0.35"/></feComponentTransfer>' +
-            '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>' +
-          '</filter>' +
         '</defs>';
 
-      var sun =
-        '<g filter="url(#shadow3d' + id + ')">' +
-          '<g stroke="#facc15" stroke-width="5.5" stroke-linecap="round">' +
-            '<path d="M60 5 V14 M60 66 V75 M27 40 H36 M84 40 H93 M37 17 L44 24 M76 56 L83 63 M83 17 L76 24 M44 56 L37 63"/>' +
-          '</g>' +
-          '<circle cx="60" cy="40" r="21" fill="url(#sun3d' + id + ')"/>' +
-          '<ellipse cx="53" cy="31" rx="9" ry="5" fill="#ffffff" opacity=".35"/>' +
-        '</g>';
-
-      var cloud =
-        '<g filter="url(#shadow3d' + id + ')">' +
-          '<path d="M29 63 C15 63 13 44 26 38 C28 22 47 17 58 29 C70 12 96 24 95 43 C111 48 107 66 91 66 H29 Z" fill="url(#cloud3d' + id + ')"/>' +
-          '<path d="M28 42 C35 29 47 29 56 36 C66 22 86 28 90 43" fill="none" stroke="#ffffff" stroke-width="4" opacity=".65" stroke-linecap="round"/>' +
-        '</g>';
-
-      var partlyCloudy =
-        '<g filter="url(#shadow3d' + id + ')">' +
-          '<circle cx="42" cy="28" r="17" fill="url(#sun3d' + id + ')"/>' +
-          '<path d="M30 62 C17 62 15 46 27 40 C28 25 48 23 58 34 C72 17 96 29 94 46 C109 49 107 66 90 67 H30 Z" fill="url(#cloud3d' + id + ')"/>' +
-          '<path d="M29 43 Q42 29 56 39" fill="none" stroke="#ffffff" stroke-width="3" opacity=".6"/>' +
-        '</g>';
-
-      var rain =
-        cloud +
-        '<g filter="url(#shadow3d' + id + ')" fill="url(#rain3d' + id + ')">' +
-          '<path d="M40 65 Q29 77 40 79 Q50 77 40 65Z"/>' +
-          '<path d="M62 65 Q51 79 62 81 Q73 79 62 65Z"/>' +
-          '<path d="M84 65 Q73 77 84 79 Q94 77 84 65Z"/>' +
-        '</g>';
-
-      var snow =
-        cloud +
-        '<g stroke="url(#snow3d' + id + ')" stroke-width="3.5" stroke-linecap="round">' +
-          '<path d="M39 68 V79 M34 71 L44 76 M44 71 L34 76"/>' +
-          '<path d="M62 68 V79 M57 71 L67 76 M67 71 L57 76"/>' +
-          '<path d="M85 68 V79 M80 71 L90 76 M90 71 L80 76"/>' +
-        '</g>';
-
-      var fog =
-        cloud +
-        '<g stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" opacity=".85">' +
-          '<path d="M25 72 H95"/>' +
-          '<path d="M35 79 H85"/>' +
-        '</g>';
-
-      var thunder =
-        cloud +
-        '<path d="M65 56 L49 76 H62 L56 91 L80 65 H66 L74 56Z" fill="url(#bolt3d' + id + ')" stroke="#fbbf24" stroke-width="1.5" filter="url(#shadow3d' + id + ')"/>';
+      var sun = '<g><g stroke="#facc15" stroke-width="5.5" stroke-linecap="round"><path d="M60 5 V14 M60 66 V75 M27 40 H36 M84 40 H93 M37 17 L44 24 M76 56 L83 63 M83 17 L76 24 M44 56 L37 63"/></g><circle cx="60" cy="40" r="21" fill="url(#sun3d' + id + ')"/></g>';
+      var cloud = '<g><path d="M29 63 C15 63 13 44 26 38 C28 22 47 17 58 29 C70 12 96 24 95 43 C111 48 107 66 91 66 H29 Z" fill="url(#cloud3d' + id + ')"/></g>';
+      var partlyCloudy = '<g><circle cx="42" cy="28" r="17" fill="url(#sun3d' + id + ')"/><path d="M30 62 C17 62 15 46 27 40 C28 25 48 23 58 34 C72 17 96 29 94 46 C109 49 107 66 90 67 H30 Z" fill="url(#cloud3d' + id + ')"/></g>';
+      var rain = cloud + '<g fill="url(#rain3d' + id + ')"><path d="M40 65 Q29 77 40 79 Q50 77 40 65Z"/><path d="M62 65 Q51 79 62 81 Q73 79 62 65Z"/><path d="M84 65 Q73 77 84 79 Q94 77 84 65Z"/></g>';
+      var snow = cloud + '<g stroke="url(#snow3d' + id + ')" stroke-width="3.5" stroke-linecap="round"><path d="M39 68 V79 M34 71 L44 76 M44 71 L34 76"/><path d="M62 68 V79 M57 71 L67 76 M67 71 L57 76"/><path d="M85 68 V79 M80 71 L90 76 M90 71 L80 76"/></g>';
+      var fog = cloud + '<g stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"><path d="M25 72 H95"/><path d="M35 79 H85"/></g>';
+      var thunder = cloud + '<path d="M65 56 L49 76 H62 L56 91 L80 65 H66 L74 56Z" fill="url(#bolt3d' + id + ')"/>';
 
       var icon = cloud;
       if (c === 0) icon = sun;
@@ -588,29 +467,20 @@
       else if (c >= 71 && c <= 77) icon = snow;
       else if (c >= 95) icon = thunder;
 
-      return '<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" fill="none" style="overflow:visible">' + defs + icon + '</svg>';
+      return '<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" fill="none">' + defs + icon + '</svg>';
     }
 
     function trendSvg(trend) {
       if (trend === "down") {
-        return '<svg viewBox="0 0 60 60" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
-          '<polyline points="8,48 8,12"/><line x1="8" y1="48" x2="54" y2="48"/>' +
-          '<polyline points="16,20 28,32 36,26 48,40" stroke="#fca5a5"/><polyline points="38,40 48,40 48,30" stroke="#fca5a5"/>' +
-          '</svg>';
+        return '<svg viewBox="0 0 60 60" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><polyline points="8,48 8,12"/><line x1="8" y1="48" x2="54" y2="48"/><polyline points="16,20 28,32 36,26 48,40" stroke="#fca5a5"/></svg>';
       }
       if (trend === "flat") {
-        return '<svg viewBox="0 0 60 60" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
-          '<polyline points="8,48 8,12"/><line x1="8" y1="48" x2="54" y2="48"/>' +
-          '<line x1="16" y1="30" x2="48" y2="30" stroke="#cbd5e1"/><polyline points="40,23 48,30 40,37" stroke="#cbd5e1"/>' +
-          '</svg>';
+        return '<svg viewBox="0 0 60 60" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><polyline points="8,48 8,12"/><line x1="8" y1="48" x2="54" y2="48"/><line x1="16" y1="30" x2="48" y2="30" stroke="#cbd5e1"/></svg>';
       }
-      return '<svg viewBox="0 0 60 60" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
-        '<polyline points="8,48 8,12"/><line x1="8" y1="48" x2="54" y2="48"/>' +
-        '<polyline points="16,40 28,28 36,34 48,18" stroke="#6ee7b7"/><polyline points="38,18 48,18 48,28" stroke="#6ee7b7"/>' +
-        '</svg>';
+      return '<svg viewBox="0 0 60 60" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><polyline points="8,48 8,12"/><line x1="8" y1="48" x2="54" y2="48"/><polyline points="16,40 28,28 36,34 48,18" stroke="#6ee7b7"/></svg>';
     }
 
-    function renderDashboard(dati) {
+    function renderDashboard(dati, origine) {
       var w = (dati && dati.weather) ? dati.weather : datiFallback.weather;
       var forecast = (w.forecast && w.forecast.length >= 2) ? w.forecast : datiFallback.weather.forecast;
 
@@ -641,16 +511,15 @@
 
       var stato = document.getElementById("stato-dati");
       if (stato) {
-        stato.textContent = "";
+        stato.textContent = origine === "fallback" ? "Offline/Fallback" : "";
       }
     }
 
     function caricaDatiRemoti() {
       if (window.location.protocol === "file:") {
-        renderDashboard(datiFallback);
+        renderDashboard(datiFallback, "fallback");
         return;
       }
-
       try {
         var sep = URL_DASHBOARD_JSON.indexOf("?") === -1 ? "?" : "&";
         var url = URL_DASHBOARD_JSON + sep + "t=" + (new Date().getTime());
@@ -661,16 +530,16 @@
             if (xhr.status === 200 && xhr.responseText) {
               try {
                 var parsed = JSON.parse(xhr.responseText);
-                renderDashboard(parsed);
+                renderDashboard(parsed, "live");
                 return;
               } catch (e) {}
             }
-            renderDashboard(datiFallback);
+            renderDashboard(datiFallback, "fallback");
           }
         };
         xhr.send();
       } catch (e) {
-        renderDashboard(datiFallback);
+        renderDashboard(datiFallback, "fallback");
       }
     }
 
@@ -678,14 +547,10 @@
     setInterval(aggiornaSfondoStagionale, 3600000);
     aggiornaOrologio();
     setInterval(aggiornaOrologio, 1000);
-
     caricaDatiRemoti();
     setInterval(caricaDatiRemoti, INTERVALLO_JSON_MS);
-
     setInterval(function() {
-      try {
-        window.location.reload(true);
-      } catch (e) {}
+      try { window.location.reload(true); } catch (e) {}
     }, INTERVALLO_RELOAD_PAGINA_MS);
   </script>
 </body>
