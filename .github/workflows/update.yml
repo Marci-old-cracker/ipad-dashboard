@@ -1,0 +1,93 @@
+name: Update Dashboard Data
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch weather and build dashboard.json
+        env:
+          TZ: Europe/Berlin
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+
+          lat, lon = "48.17", "11.81"
+          url = (
+              f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
+              "&current=temperature_2m,weather_code&daily=weather_code"
+              "&timezone=Europe%2FBerlin&forecast_days=3"
+          )
+          with urllib.request.urlopen(url, timeout=20) as resp:
+              meteo = json.loads(resp.read().decode("utf-8"))
+
+          temp_now = round(float(meteo["current"]["temperature_2m"]), 1)
+          code_now = int(meteo["current"]["weather_code"])
+
+          trend = "flat"
+          try:
+              with open("dashboard.json", "r", encoding="utf-8") as f:
+                  prev = json.load(f)
+              prev_temp = float(prev["weather"]["current_temp"])
+              diff = temp_now - prev_temp
+              if diff >= 0.8:
+                  trend = "up"
+              elif diff <= -0.8:
+                  trend = "down"
+              markets = prev.get("markets") or []
+          except Exception:
+              markets = []
+
+          if not markets:
+              markets = [
+                  {"symbol": "NVDA", "price": "134,20", "change": "+1,8%"},
+                  {"symbol": "GOLD", "price": "2.645", "change": "+0,4%"},
+                  {"symbol": "DAX", "price": "20.110", "change": "-0,2%"},
+                  {"symbol": "3CP", "price": "118,50", "change": "+0,9%"},
+                  {"symbol": "BTC", "price": "94.200", "change": "+2,1%"},
+              ]
+
+          now = datetime.now(ZoneInfo("Europe/Berlin"))
+          giorni_de = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+          d1 = now + timedelta(days=1)
+          d2 = now + timedelta(days=2)
+
+          payload = {
+              "updated_at": now.strftime("%d.%m.%Y %H:%M"),
+              "weather": {
+                  "current_temp": temp_now,
+                  "weathercode": code_now,
+                  "trend": trend,
+                  "forecast": [
+                      {"label": giorni_de[d1.weekday()], "weathercode": int(meteo["daily"]["weather_code"][1])},
+                      {"label": giorni_de[d2.weekday()], "weathercode": int(meteo["daily"]["weather_code"][2])},
+                  ],
+              },
+              "markets": markets,
+          }
+
+          with open("dashboard.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, ensure_ascii=False, indent=2)
+          EOF
+
+      - name: Commit updated dashboard.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Update dashboard.json"
+            git push
+          fi
