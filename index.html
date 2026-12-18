@@ -109,41 +109,43 @@
       justify-content: space-between;
       text-align: center;
       margin-right: 22px;
+      overflow: hidden;
     }
     .card:last-child {
       margin-right: 0;
     }
     .card-clock {
       justify-content: center;
-      padding-top: 28px;
+      padding-top: 24px;
       padding-bottom: 18px;
-      padding-left: 20px;
-      padding-right: 20px;
+      padding-left: 18px;
+      padding-right: 18px;
     }
     .card-weather {
       position: relative;
       padding-top: 14px;
     }
     .data-blocco {
-      font-size: 46px;
+      font-size: 42px;
       line-height: 1.06;
       font-weight: 500;
       color: #ffffff;
       margin-top: 0;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .ora-blocco {
-      font-size: 166px;
-      line-height: 0.92;
+      font-size: 128px;
+      line-height: 0.95;
       font-weight: 600;
       letter-spacing: 0px;
       color: #ffffff;
       margin-bottom: 4px;
       white-space: nowrap;
+      overflow: hidden;
     }
     .forecast-top {
       position: absolute;
-      top: 176px;
+      top: 118px;
       left: 0;
       right: 0;
       display: flex;
@@ -162,7 +164,7 @@
       margin: 0 4px;
     }
     .forecast-label {
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 500;
       line-height: 1.02;
       margin-bottom: 2px;
@@ -172,13 +174,13 @@
       margin-top: -2px;
     }
     .forecast-icon svg {
-      width: 90px;
-      height: 68px;
+      width: 82px;
+      height: 62px;
       overflow: visible;
     }
     .meteo-bottom {
       position: absolute;
-      top: 292px;
+      top: 220px;
       left: 0;
       right: 0;
       display: flex;
@@ -188,8 +190,8 @@
       padding-bottom: 6px;
     }
     .meteo-hero-icon svg {
-      width: 256px;
-      height: 192px;
+      width: 210px;
+      height: 158px;
       max-width: 100%;
       overflow: visible;
     }
@@ -198,18 +200,18 @@
       flex-direction: row;
       align-items: center;
       justify-content: center;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .meteo-temp {
-      font-size: 80px;
+      font-size: 74px;
       font-weight: 600;
       line-height: 1;
       color: #ffffff;
       margin-right: 18px;
     }
     .trend-box svg {
-      width: 66px;
-      height: 66px;
+      width: 60px;
+      height: 60px;
     }
     .ticker-bar {
       height: 66px;
@@ -312,6 +314,7 @@
     var URL_DASHBOARD_JSON = "dashboard.json";
     var URL_COMPLEANNI_JSON = "compleanni.json";
     var INTERVALLO_JSON_MS = 900000;
+    var INTERVALLO_RELOAD_PAGINA_MS = 21600000;
     var MOSTRA_NESSUN_COMPLEANNO = false;
     var ultimoGiornoControllato = "";
     var svgCounter = 0;
@@ -678,6 +681,12 @@
 
     caricaDatiRemoti();
     setInterval(caricaDatiRemoti, INTERVALLO_JSON_MS);
+
+    setInterval(function() {
+      try {
+        window.location.reload(true);
+      } catch (e) {}
+    }, INTERVALLO_RELOAD_PAGINA_MS);
   </script>
 </body>
 </html>
