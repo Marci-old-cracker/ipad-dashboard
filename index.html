@@ -633,9 +633,10 @@
       }
       bar.innerHTML = htmlBar;
 
-      var stato = document.getElementById("stato-dati");
-      stato.textContent = (dati && dati.updated_at) ? ("Stand: " + dati.updated_at) : "";
-    }
+     var stato = document.getElementById("stato-dati");
+if (stato) {
+  stato.textContent = "";
+}
 
     function caricaDatiRemoti() {
       if (window.location.protocol === "file:") {
