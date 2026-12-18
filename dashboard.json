@@ -1,0 +1,19 @@
+{
+  "updated_at": "18.12.2026 12:00",
+  "weather": {
+    "current_temp": 10,
+    "weathercode": 0,
+    "trend": "flat",
+    "forecast": [
+      { "label": "Sa", "weathercode": 0 },
+      { "label": "So", "weathercode": 0 }
+    ]
+  },
+  "markets": [
+    { "symbol": "NVDA", "price": "134,20", "change": "+1,8%" },
+    { "symbol": "GOLD", "price": "2.645", "change": "+0,4%" },
+    { "symbol": "DAX", "price": "20.110", "change": "-0,2%" },
+    { "symbol": "3CP", "price": "118,50", "change": "+0,9%" },
+    { "symbol": "BTC", "price": "94.200", "change": "+2,1%" }
+  ]
+}

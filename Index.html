@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0b1626;
+      color: #ffffff;
+      font-family: "Bahnschrift", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+    .app-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 18px 24px;
+      background-color: #0d1b2a;
+      background-image: url("winter.jpg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+    .velo-sfondo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(8, 17, 30, 0.45);
+      z-index: 1;
+    }
+    .layout-root {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      max-width: 976px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .birthday-bar {
+      display: none;
+      height: 60px;
+      background-color: rgba(18, 24, 34, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 0 24px;
+      margin-bottom: 14px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+    .birthday-bar.is-visible {
+      display: flex;
+    }
+    .birthday-cake {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .birthday-cake-left {
+      margin-right: 12px;
+    }
+    .birthday-cake-right {
+      margin-left: 12px;
+    }
+    .birthday-text {
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .top-grid {
+      display: flex;
+      flex-direction: row;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 14px;
+    }
+    .card {
+      flex: 1;
+      background-color: rgba(18, 24, 34, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 56px;
+      padding: 26px 32px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      margin-right: 22px;
+    }
+    .card:last-child {
+      margin-right: 0;
+    }
+    .card-clock {
+      justify-content: center;
+      padding-top: 28px;
+      padding-bottom: 18px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .card-weather {
+      position: relative;
+      padding-top: 14px;
+    }
+    .data-blocco {
+      font-size: 46px;
+      line-height: 1.06;
+      font-weight: 500;
+      color: #ffffff;
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+    .ora-blocco {
+      font-size: 166px;
+      line-height: 0.92;
+      font-weight: 600;
+      letter-spacing: 0px;
+      color: #ffffff;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+    .forecast-top {
+      position: absolute;
+      top: 176px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 0;
+      -webkit-transform: none;
+      transform: none;
+    }
+    .forecast-day {
+      width: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 4px;
+    }
+    .forecast-label {
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.02;
+      margin-bottom: 2px;
+      color: #ffffff;
+    }
+    .forecast-icon {
+      margin-top: -2px;
+    }
+    .forecast-icon svg {
+      width: 90px;
+      height: 68px;
+      overflow: visible;
+    }
+    .meteo-bottom {
+      position: absolute;
+      top: 292px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-bottom: 6px;
+    }
+    .meteo-hero-icon svg {
+      width: 256px;
+      height: 192px;
+      max-width: 100%;
+      overflow: visible;
+    }
+    .meteo-temp-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .meteo-temp {
+      font-size: 80px;
+      font-weight: 600;
+      line-height: 1;
+      color: #ffffff;
+      margin-right: 18px;
+    }
+    .trend-box svg {
+      width: 66px;
+      height: 66px;
+    }
+    .ticker-bar {
+      height: 66px;
+      background-color: rgba(18, 24, 34, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .ticker-item {
+      display: flex;
+      flex-direction: row;
+      align-items: baseline;
+      white-space: nowrap;
+      margin-right: 10px;
+    }
+    .ticker-item:last-child {
+      margin-right: 0;
+    }
+    .ticker-sym {
+      font-size: 19px;
+      font-weight: 700;
+      margin-right: 5px;
+      color: #ffffff;
+    }
+    .ticker-val {
+      font-size: 18px;
+      font-weight: 600;
+      margin-right: 4px;
+      color: #f1f5f9;
+    }
+    .ticker-chg {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .chg-up {
+      color: #6ee7b7;
+    }
+    .chg-down {
+      color: #fca5a5;
+    }
+    .chg-flat {
+      color: #cbd5e1;
+    }
+    .stato-piccolo {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.68);
+      margin-top: 6px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-wrap" class="app-wrap">
+    <div class="velo-sfondo"></div>
+
+    <div id="layout-root" class="layout-root">
+      <div id="birthday-bar" class="birthday-bar"></div>
+
+      <div class="top-grid">
+        <div class="card card-clock">
+          <div id="data" class="data-blocco">Freitag,<br>18.<br>Dezember<br>2026</div>
+          <div id="ora" class="ora-blocco">--:--</div>
+          <div id="stato-dati" class="stato-piccolo"></div>
+        </div>
+
+        <div class="card card-weather">
+          <div class="forecast-top">
+            <div class="forecast-day">
+              <div id="giorno-1-nome" class="forecast-label">Sa</div>
+              <div id="giorno-1-icona" class="forecast-icon"></div>
+            </div>
+            <div class="forecast-day">
+              <div id="giorno-2-nome" class="forecast-label">So</div>
+              <div id="giorno-2-icona" class="forecast-icon"></div>
+            </div>
+          </div>
+
+          <div class="meteo-bottom">
+            <div id="meteo-icona" class="meteo-hero-icon"></div>
+            <div class="meteo-temp-row">
+              <div id="meteo-temp" class="meteo-temp">--°C</div>
+              <div id="meteo-trend" class="trend-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ticker-bar" class="ticker-bar"></div>
+    </div>
+  </div>
+
+  <script>
+    var URL_DASHBOARD_JSON = "dashboard.json";
+    var URL_COMPLEANNI_JSON = "compleanni.json";
+    var INTERVALLO_JSON_MS = 900000;
+    var MOSTRA_NESSUN_COMPLEANNO = false;
+    var ultimoGiornoControllato = "";
+    var svgCounter = 0;
+
+    var compleanniFallback = [
+      { name: "Peppinho", day: 18, month: 12, year: 1976 },
+      { name: "Elena", day: 19, month: 12, year: 1990 }
+    ];
+
+    var datiFallback = {
+      updated_at: "Standby",
+      weather: {
+        current_temp: 10,
+        weathercode: 0,
+        trend: "up",
+        forecast: [
+          { label: "Sa", weathercode: 0 },
+          { label: "So", weathercode: 0 }
+        ]
+      },
+      markets: [
+        { symbol: "NVDA", price: "134,20", change: "+1,8%" },
+        { symbol: "GOLD", price: "2.645", change: "+0,4%" },
+        { symbol: "DAX", price: "20.110", change: "-0,2%" },
+        { symbol: "3CP", price: "118,50", change: "+0,9%" },
+        { symbol: "BTC", price: "94.200", change: "+2,1%" }
+      ]
+    };
+
+    function aggiornaSfondoStagionale() {
+      try {
+        var mese = new Date().getMonth();
+        var fileSfondo = "winter.jpg";
+        if (mese >= 2 && mese <= 4) {
+          fileSfondo = "spring.jpg";
+        } else if (mese >= 5 && mese <= 7) {
+          fileSfondo = "summer.jpg";
+        } else if (mese >= 8 && mese <= 10) {
+          fileSfondo = "autumn.jpg";
+        }
+        var wrap = document.getElementById("app-wrap");
+        if (wrap) {
+          wrap.style.backgroundImage = 'url("' + fileSfondo + '")';
+        }
+      } catch (e) {}
+    }
+
+    function aggiornaOrologio() {
+      try {
+        var oraAttuale = new Date();
+        var ore = oraAttuale.getHours();
+        var minuti = oraAttuale.getMinutes();
+        var oreStr = (ore < 10 ? "0" : "") + ore;
+        var minStr = (minuti < 10 ? "0" : "") + minuti;
+
+        var elOra = document.getElementById("ora");
+        if (elOra) {
+          elOra.textContent = oreStr + ":" + minStr;
+        }
+
+        var giorni = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+        var mesi = [
+          "Januar", "Februar", "März", "April", "Mai", "Juni",
+          "Juli", "August", "September", "Oktober", "November", "Dezember"
+        ];
+        var elData = document.getElementById("data");
+        if (elData) {
+          elData.innerHTML =
+            giorni[oraAttuale.getDay()] + ",<br>" +
+            oraAttuale.getDate() + ".<br>" +
+            mesi[oraAttuale.getMonth()] + "<br>" +
+            oraAttuale.getFullYear();
+        }
+
+        var chiaveGiorno = oraAttuale.getFullYear() + "-" + (oraAttuale.getMonth() + 1) + "-" + oraAttuale.getDate();
+        if (chiaveGiorno !== ultimoGiornoControllato) {
+          ultimoGiornoControllato = chiaveGiorno;
+          caricaCompleanni();
+        }
+      } catch (e) {}
+    }
+
+    function iconaTortaSvg(classeExtra) {
+      var cls = "birthday-cake" + (classeExtra ? " " + classeExtra : "");
+      return '<svg class="' + cls + '" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="none">' +
+        '<line x1="16" y1="7" x2="16" y2="12" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<path d="M16 2.5 C18.2 4.5 18.2 6.2 16 7.3 C13.8 6.2 13.8 4.5 16 2.5 Z" fill="#fb923c"/>' +
+        '<rect x="6" y="13" width="20" height="6" rx="2.5" fill="#f472b6"/>' +
+        '<path d="M6 17.5 Q9.3 20.2 12.6 17.5 T19.3 17.5 T26 17.5 V20 H6 Z" fill="#fbcfe8"/>' +
+        '<rect x="5" y="19.5" width="22" height="8" rx="2.5" fill="#e2e8f0"/>' +
+        '<line x1="3.5" y1="28.5" x2="28.5" y2="28.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>' +
+        '</svg>';
+    }
+
+    function renderCompleanni(lista) {
+      try {
+        var bar = document.getElementById("birthday-bar");
+        var root = document.getElementById("layout-root");
+        if (!bar) return;
+
+        var oggi = new Date();
+        var giornoOggi = oggi.getDate();
+        var meseOggi = oggi.getMonth() + 1;
+        var annoOggi = oggi.getFullYear();
+        var trovati = [];
+
+        if (lista && lista.length) {
+          for (var i = 0; i < lista.length; i++) {
+            var item = lista[i] || {};
+            if (Number(item.day) === giornoOggi && Number(item.month) === meseOggi) {
+              var nome = item.name || "";
+              var eta = null;
+              if (item.year !== undefined && item.year !== null && item.year !== "") {
+                eta = annoOggi - Number(item.year);
+              } else if (item.age !== undefined && item.age !== null && item.age !== "") {
+                eta = Number(item.age);
+              }
+              var etichetta = nome;
+              if (eta !== null && !isNaN(eta) && eta >= 0) {
+                etichetta += " (" + eta + ")";
+              }
+              if (etichetta) {
+                trovati.push(etichetta);
+              }
+            }
+          }
+        }
+
+        if (trovati.length > 0) {
+          bar.innerHTML =
+            iconaTortaSvg("birthday-cake-left") +
+            '<span class="birthday-text">Happy Birthday to ' + trovati.join(", ") + "!</span>" +
+            iconaTortaSvg("birthday-cake-right");
+          bar.className = "birthday-bar is-visible";
+          if (root) root.className = "layout-root has-birthday";
+        } else if (MOSTRA_NESSUN_COMPLEANNO) {
+          bar.innerHTML = '<span class="birthday-text">Nessun compleanno oggi</span>';
+          bar.className = "birthday-bar is-visible";
+          if (root) root.className = "layout-root has-birthday";
+        } else {
+          bar.innerHTML = "";
+          bar.className = "birthday-bar";
+          if (root) root.className = "layout-root";
+        }
+      } catch (e) {}
+    }
+
+    function caricaCompleanni() {
+      renderCompleanni(compleanniFallback);
+
+      if (window.location.protocol === "file:") {
+        return;
+      }
+
+      try {
+        var sep = URL_COMPLEANNI_JSON.indexOf("?") === -1 ? "?" : "&";
+        var url = URL_COMPLEANNI_JSON + sep + "t=" + (new Date().getTime());
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", url, true);
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            if (xhr.status === 200 && xhr.responseText) {
+              try {
+                var parsed = JSON.parse(xhr.responseText);
+                var lista = parsed && parsed.birthdays ? parsed.birthdays : parsed;
+                if (lista && lista.length) {
+                  renderCompleanni(lista);
+                }
+              } catch (e) {}
+            }
+          }
+        };
+        xhr.send();
+      } catch (e) {}
+    }
+
+    function iconaMeteoSvg(codice) {
+      var c = Number(codice);
+      var id = "_" + (++svgCounter);
+
+      var defs =
+        '<defs>' +
+          '<radialGradient id="sun3d' + id + '" cx="35%" cy="28%" r="75%">' +
+            '<stop offset="0%" stop-color="#fff9bd"/>' +
+            '<stop offset="45%" stop-color="#fde047"/>' +
+            '<stop offset="100%" stop-color="#e99b00"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="cloud3d' + id + '" x1="0" y1="0" x2="0.8" y2="1">' +
+            '<stop offset="0%" stop-color="#ffffff"/>' +
+            '<stop offset="45%" stop-color="#dce7f3"/>' +
+            '<stop offset="100%" stop-color="#8295ad"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="rain3d' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#a5f3fc"/>' +
+            '<stop offset="100%" stop-color="#0284c7"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="snow3d' + id + '" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="#ffffff"/>' +
+            '<stop offset="100%" stop-color="#7dd3fc"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="bolt3d' + id + '" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="#fff7a8"/>' +
+            '<stop offset="100%" stop-color="#f59e0b"/>' +
+          '</linearGradient>' +
+          '<filter id="shadow3d' + id + '" x="-30%" y="-30%" width="160%" height="170%">' +
+            '<feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>' +
+            '<feOffset dy="4" result="offset"/>' +
+            '<feComponentTransfer><feFuncA type="linear" slope="0.35"/></feComponentTransfer>' +
+            '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>' +
+          '</filter>' +
+        '</defs>';
+
+      var sun =
+        '<g filter="url(#shadow3d' + id + ')">' +
+          '<g stroke="#facc15" stroke-width="5.5" stroke-linecap="round">' +
+            '<path d="M60 5 V14 M60 66 V75 M27 40 H36 M84 40 H93 M37 17 L44 24 M76 56 L83 63 M83 17 L76 24 M44 56 L37 63"/>' +
+          '</g>' +
+          '<circle cx="60" cy="40" r="21" fill="url(#sun3d' + id + ')"/>' +
+          '<ellipse cx="53" cy="31" rx="9" ry="5" fill="#ffffff" opacity=".35"/>' +
+        '</g>';
+
+      var cloud =
+        '<g filter="url(#shadow3d' + id + ')">' +
+          '<path d="M29 63 C15 63 13 44 26 38 C28 22 47 17 58 29 C70 12 96 24 95 43 C111 48 107 66 91 66 H29 Z" fill="url(#cloud3d' + id + ')"/>' +
+          '<path d="M28 42 C35 29 47 29 56 36 C66 22 86 28 90 43" fill="none" stroke="#ffffff" stroke-width="4" opacity=".65" stroke-linecap="round"/>' +
+        '</g>';
+
+      var partlyCloudy =
+        '<g filter="url(#shadow3d' + id + ')">' +
+          '<circle cx="42" cy="28" r="17" fill="url(#sun3d' + id + ')"/>' +
+          '<path d="M30 62 C17 62 15 46 27 40 C28 25 48 23 58 34 C72 17 96 29 94 46 C109 49 107 66 90 67 H30 Z" fill="url(#cloud3d' + id + ')"/>' +
+          '<path d="M29 43 Q42 29 56 39" fill="none" stroke="#ffffff" stroke-width="3" opacity=".6"/>' +
+        '</g>';
+
+      var rain =
+        cloud +
+        '<g filter="url(#shadow3d' + id + ')" fill="url(#rain3d' + id + ')">' +
+          '<path d="M40 65 Q29 77 40 79 Q50 77 40 65Z"/>' +
+          '<path d="M62 65 Q51 79 62 81 Q73 79 62 65Z"/>' +
+          '<path d="M84 65 Q73 77 84 79 Q94 77 84 65Z"/>' +
+        '</g>';
+
+      var snow =
+        cloud +
+        '<g stroke="url(#snow3d' + id + ')" stroke-width="3.5" stroke-linecap="round">' +
+          '<path d="M39 68 V79 M34 71 L44 76 M44 71 L34 76"/>' +
+          '<path d="M62 68 V79 M57 71 L67 76 M67 71 L57 76"/>' +
+          '<path d="M85 68 V79 M80 71 L90 76 M90 71 L80 76"/>' +
+        '</g>';
+
+      var fog =
+        cloud +
+        '<g stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" opacity=".85">' +
+          '<path d="M25 72 H95"/>' +
+          '<path d="M35 79 H85"/>' +
+        '</g>';
+
+      var thunder =
+        cloud +
+        '<path d="M65 56 L49 76 H62 L56 91 L80 65 H66 L74 56Z" fill="url(#bolt3d' + id + ')" stroke="#fbbf24" stroke-width="1.5" filter="url(#shadow3d' + id + ')"/>';
+
+      var icon = cloud;
+      if (c === 0) icon = sun;
+      else if (c === 1 || c === 2) icon = partlyCloudy;
+      else if (c === 3) icon = cloud;
+      else if (c === 45 || c === 48) icon = fog;
+      else if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) icon = rain;
+      else if (c >= 71 && c <= 77) icon = snow;
+      else if (c >= 95) icon = thunder;
+
+      return '<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" fill="none" style="overflow:visible">' + defs + icon + '</svg>';
+    }
+
+    function trendSvg(trend) {
+      if (trend === "down") {
+        return '<svg viewBox="0 0 60 60" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<polyline points="8,48 8,12"/><line x1="8" y1="48" x2="54" y2="48"/>' +
+          '<polyline points="16,20 28,32 36,26 48,40" stroke="#fca5a5"/><polyline points="38,40 48,40 48,30" stroke="#fca5a5"/>' +
+          '</svg>';
+      }
+      if (trend === "flat") {
+        return '<svg viewBox="0 0 60 60" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<polyline points="8,48 8,12"/><line x1="8" y1="48" x2="54" y2="48"/>' +
+          '<line x1="16" y1="30" x2="48" y2="30" stroke="#cbd5e1"/><polyline points="40,23 48,30 40,37" stroke="#cbd5e1"/>' +
+          '</svg>';
+      }
+      return '<svg viewBox="0 0 60 60" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+        '<polyline points="8,48 8,12"/><line x1="8" y1="48" x2="54" y2="48"/>' +
+        '<polyline points="16,40 28,28 36,34 48,18" stroke="#6ee7b7"/><polyline points="38,18 48,18 48,28" stroke="#6ee7b7"/>' +
+        '</svg>';
+    }
+
+    function renderDashboard(dati) {
+      var w = (dati && dati.weather) ? dati.weather : datiFallback.weather;
+      var forecast = (w.forecast && w.forecast.length >= 2) ? w.forecast : datiFallback.weather.forecast;
+
+      document.getElementById("giorno-1-nome").textContent = forecast[0].label || "Sa";
+      document.getElementById("giorno-1-icona").innerHTML = iconaMeteoSvg(forecast[0].weathercode);
+      document.getElementById("giorno-2-nome").textContent = forecast[1].label || "So";
+      document.getElementById("giorno-2-icona").innerHTML = iconaMeteoSvg(forecast[1].weathercode);
+
+      document.getElementById("meteo-icona").innerHTML = iconaMeteoSvg(w.weathercode);
+      var tempNum = Number(w.current_temp);
+      document.getElementById("meteo-temp").textContent = (isNaN(tempNum) ? "--" : Math.round(tempNum)) + "°C";
+      document.getElementById("meteo-trend").innerHTML = trendSvg(w.trend);
+
+      var markets = (dati && dati.markets && dati.markets.length > 0) ? dati.markets : datiFallback.markets;
+      var bar = document.getElementById("ticker-bar");
+      var htmlBar = "";
+      for (var i = 0; i < markets.length; i++) {
+        var m = markets[i] || {};
+        var chgText = String(m.change || "");
+        var cls = chgText.indexOf("-") === 0 ? "chg-down" : (chgText.indexOf("+") === 0 ? "chg-up" : "chg-flat");
+        htmlBar += '<div class="ticker-item">' +
+          '<span class="ticker-sym">' + (m.symbol || "") + '</span>' +
+          '<span class="ticker-val">' + (m.price || "") + '</span>' +
+          '<span class="ticker-chg ' + cls + '">' + chgText + '</span>' +
+        '</div>';
+      }
+      bar.innerHTML = htmlBar;
+
+      var stato = document.getElementById("stato-dati");
+      stato.textContent = (dati && dati.updated_at) ? ("Stand: " + dati.updated_at) : "";
+    }
+
+    function caricaDatiRemoti() {
+      if (window.location.protocol === "file:") {
+        renderDashboard(datiFallback);
+        document.getElementById("stato-dati").textContent = "Lokal · fallback";
+        return;
+      }
+
+      try {
+        var sep = URL_DASHBOARD_JSON.indexOf("?") === -1 ? "?" : "&";
+        var url = URL_DASHBOARD_JSON + sep + "t=" + (new Date().getTime());
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", url, true);
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            if (xhr.status === 200 && xhr.responseText) {
+              try {
+                var parsed = JSON.parse(xhr.responseText);
+                renderDashboard(parsed);
+                return;
+              } catch (e) {}
+            }
+            renderDashboard(datiFallback);
+            document.getElementById("stato-dati").textContent = "Offline · fallback";
+          }
+        };
+        xhr.send();
+      } catch (e) {
+        renderDashboard(datiFallback);
+      }
+    }
+
+    aggiornaSfondoStagionale();
+    setInterval(aggiornaSfondoStagionale, 3600000);
+    aggiornaOrologio();
+    setInterval(aggiornaOrologio, 1000);
+    renderDashboard(datiFallback);
+    caricaDatiRemoti();
+    setInterval(caricaDatiRemoti, INTERVALLO_JSON_MS);
+  </script>
+</body>
+</html>
