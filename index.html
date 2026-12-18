@@ -663,14 +663,12 @@ if (stato) {
               } catch (e) {}
             }
             renderDashboard(datiFallback);
-            document.getElementById("stato-dati").textContent = "Offline · fallback";
           }
         };
         xhr.send();
       } catch (e) {
         renderDashboard(datiFallback);
       }
-    }
 
     aggiornaSfondoStagionale();
     setInterval(aggiornaSfondoStagionale, 3600000);
