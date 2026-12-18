@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Dashboard</title>
   <style>
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
     html, body {
@@ -316,13 +316,13 @@
     var ultimoGiornoControllato = "";
     var svgCounter = 0;
 
-  var compleanniFallback = [
-  { name: "Davide", day: 5, month: 6, year: 2011 },
-  { name: "Mattia", day: 10, month: 6, year: 2015 },
-  { name: "Marcello", day: 4, month: 8, year: 1976 },
-  { name: "Santina", day: 3, month: 12, year: 1977 },
-  { name: "Vanessa", day: 7, month: 4, year: 1997 }
-];
+    var compleanniFallback = [
+      { name: "Davide", day: 5, month: 6, year: 2011 },
+      { name: "Mattia", day: 10, month: 6, year: 2015 },
+      { name: "Marcello", day: 4, month: 8, year: 1976 },
+      { name: "Santina", day: 3, month: 12, year: 1977 },
+      { name: "Vanessa", day: 7, month: 4, year: 1997 }
+    ];
 
     var datiFallback = {
       updated_at: "Standby",
@@ -636,15 +636,15 @@
       }
       bar.innerHTML = htmlBar;
 
-     var stato = document.getElementById("stato-dati");
-if (stato) {
-  stato.textContent = "";
-}
+      var stato = document.getElementById("stato-dati");
+      if (stato) {
+        stato.textContent = "";
+      }
+    }
 
     function caricaDatiRemoti() {
       if (window.location.protocol === "file:") {
         renderDashboard(datiFallback);
-        document.getElementById("stato-dati").textContent = "Lokal · fallback";
         return;
       }
 
@@ -669,14 +669,7 @@ if (stato) {
       } catch (e) {
         renderDashboard(datiFallback);
       }
+    }
 
     aggiornaSfondoStagionale();
     setInterval(aggiornaSfondoStagionale, 3600000);
-    aggiornaOrologio();
-    setInterval(aggiornaOrologio, 1000);
-    renderDashboard(datiFallback);
-    caricaDatiRemoti();
-    setInterval(caricaDatiRemoti, INTERVALLO_JSON_MS);
-  </script>
-</body>
-</html>
