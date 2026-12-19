@@ -1,8 +1,8 @@
 {
-  "updated_at": "19.12.2026 20:11",
+  "updated_at": "19.12.2026 20:55",
   "weather": {
-    "current_temp": 2.3,
-    "weathercode": 0,
+    "current_temp": 1.8,
+    "weathercode": 1,
     "trend": "flat",
     "forecast": [
       {
@@ -11,7 +11,7 @@
       },
       {
         "label": "Mo",
-        "weathercode": 61
+        "weathercode": 80
       }
     ]
   },
