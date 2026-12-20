@@ -1,17 +1,17 @@
 {
-  "updated_at": "20.12.2026 07:46",
+  "updated_at": "20.12.2026 08:42",
   "weather": {
-    "current_temp": 1.0,
-    "weathercode": 3,
+    "current_temp": 1.8,
+    "weathercode": 61,
     "trend": "up",
     "forecast": [
       {
         "label": "Mo",
-        "weathercode": 80
+        "weathercode": 61
       },
       {
         "label": "Di",
-        "weathercode": 45
+        "weathercode": 48
       }
     ]
   },
