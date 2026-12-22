@@ -1,9 +1,9 @@
 {
-  "updated_at": "22.12.2026 09:47",
+  "updated_at": "22.12.2026 10:41",
   "weather": {
-    "current_temp": 0.6,
-    "weathercode": 3,
-    "trend": "up",
+    "current_temp": 1.3,
+    "weathercode": 45,
+    "trend": "flat",
     "forecast": [
       {
         "label": "Mi",
