@@ -1,13 +1,13 @@
 {
-  "updated_at": "23.12.2026 07:47",
+  "updated_at": "23.12.2026 08:56",
   "weather": {
-    "current_temp": 0.9,
-    "weathercode": 3,
+    "current_temp": 1.4,
+    "weathercode": 61,
     "trend": "flat",
     "forecast": [
       {
         "label": "Do",
-        "weathercode": 63
+        "weathercode": 61
       },
       {
         "label": "Fr",
