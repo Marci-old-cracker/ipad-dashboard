@@ -1,7 +1,7 @@
 {
-  "updated_at": "24.12.2026 07:47",
+  "updated_at": "24.12.2026 08:57",
   "weather": {
-    "current_temp": 5.3,
+    "current_temp": 5.5,
     "weathercode": 61,
     "trend": "flat",
     "forecast": [
@@ -11,7 +11,7 @@
       },
       {
         "label": "Sa",
-        "weathercode": 61
+        "weathercode": 80
       }
     ]
   },
