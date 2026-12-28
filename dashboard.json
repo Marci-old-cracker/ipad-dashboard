@@ -1,17 +1,17 @@
 {
-  "updated_at": "28.12.2026 23:05",
+  "updated_at": "29.12.2026 00:06",
   "weather": {
     "current_temp": 6.3,
     "weathercode": 61,
     "trend": "flat",
     "forecast": [
       {
-        "label": "Di",
-        "weathercode": 61
-      },
-      {
         "label": "Mi",
         "weathercode": 3
+      },
+      {
+        "label": "Do",
+        "weathercode": 80
       }
     ]
   },
