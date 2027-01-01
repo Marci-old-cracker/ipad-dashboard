@@ -1,13 +1,13 @@
 {
-  "updated_at": "01.01.2027 18:58",
+  "updated_at": "01.01.2027 19:40",
   "weather": {
-    "current_temp": 3.8,
+    "current_temp": 4.4,
     "weathercode": 61,
     "trend": "flat",
     "forecast": [
       {
         "label": "Sa",
-        "weathercode": 61
+        "weathercode": 80
       },
       {
         "label": "So",
